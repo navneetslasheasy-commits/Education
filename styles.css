@@ -1165,6 +1165,62 @@ ul { list-style: none; padding: 0; margin: 0; }
   .bento__cell { padding: 26px; min-height: 200px; }
   .bento__cell--lg { min-height: 220px; }
   .section { padding: clamp(40px, 8vw, 68px) 0; }
+
+  /* HERO: comprehensive stack — covers tablet portrait + all phones */
+  .hero { padding: 92px 0 48px; overflow: hidden; }
+  .hero__inner {
+    grid-template-columns: 1fr !important;
+    gap: 32px;
+    padding: 0 18px;
+    max-width: 100%;
+  }
+  .hero__copy { max-width: 100% !important; width: 100%; }
+  .lede { max-width: 100% !important; font-size: 16px; line-height: 1.55; }
+  .display { font-size: clamp(36px, 8vw, 56px); line-height: 1.05; }
+
+  /* Buttons stack-friendly */
+  .hero__actions { width: 100%; flex-wrap: wrap; }
+  .hero__actions .btn { flex: 1 1 140px; min-width: 0; }
+
+  /* Visual: explicit pixel dimensions — aspect-ratio fails with all-absolute children */
+  .hero__visual {
+    width: min(440px, 92vw) !important;
+    height: min(440px, 92vw) !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    margin: 0 auto !important;
+  }
+
+  /* Orbital panel fills the visual edge-to-edge */
+  .orbital-panel {
+    top: 0 !important; right: 0 !important;
+    bottom: 0 !important; left: 0 !important;
+    padding: 14px;
+    border-radius: 22px;
+  }
+  .orbital-panel__head { gap: 8px; }
+  .orbital-panel__title { font-size: 14px; }
+  .orbital-panel__eyebrow { font-size: 10px; }
+  .orbital-panel__live { padding: 4px 10px; font-size: 9px; }
+  .orbital-panel__foot { font-size: 10px; }
+
+  /* Tighter ring & smaller nodes — JS RADIUS auto-adapts */
+  .orbital__ring--outer { width: 220px; height: 220px; }
+  .orbital__ring--inner { width: 130px; height: 130px; }
+  .orbital__core { width: 52px; height: 52px; }
+  .orbital__ping { width: 52px; height: 52px; }
+  .orb-node { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+  .orb-node__label { font-size: 10px; top: calc(100% + 6px); }
+  .orb-card { width: 200px; padding: 12px; }
+
+  /* Medal + rating pill scaled to fit */
+  .medal { width: 86px; height: 86px; top: -3%; right: -2%; }
+  .medal__rank { font-size: 13px; }
+  .medal__rank span { font-size: 22px; }
+  .medal__eyebrow, .medal__sub { font-size: 8px; }
+  .ratepill { padding: 7px 12px; font-size: 12px; bottom: -6%; left: 0; }
+  .ratepill strong { font-size: 13px; }
 }
 
 /* Phone */
@@ -1188,38 +1244,24 @@ ul { list-style: none; padding: 0; margin: 0; }
   .bento__cell--lg { min-height: auto; }
   .footer__grid { grid-template-columns: 1fr; gap: 28px; }
 
-  /* Hero: tighter and more square */
-  .hero { padding-top: 88px; padding-bottom: 48px; }
-  .hero__inner { gap: 32px; }
-  .hero__visual { max-width: min(380px, 90vw); aspect-ratio: 1/1; }
-  .hero__photo { transform: rotate(-1deg); }
+  /* Hero further tightening on phones (820px block handles base mobile layout) */
+  .hero { padding-top: 84px; padding-bottom: 40px; }
+  .hero__inner { gap: 24px; padding: 0 16px; }
+  .hero__visual { width: min(360px, 92vw) !important; height: min(360px, 92vw) !important; }
 
-  /* Constrain hero blobs so they don't bloat layout calc */
+  /* Orbital tighter on phones */
+  .orbital-panel { padding: 12px; }
+  .orbital__ring--outer { width: 200px; height: 200px; }
+  .orbital__ring--inner { width: 115px; height: 115px; }
+  .orb-node { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .orb-card { width: 180px; padding: 10px; }
+  .medal { width: 78px; height: 78px; }
+  .ratepill { font-size: 11px; padding: 6px 10px; bottom: -6%; }
+
+  /* Constrain hero background blobs */
   .hero__bg .blob--gold { width: 380px; height: 380px; top: -80px; left: -120px; }
   .hero__bg .blob--indigo { width: 320px; height: 320px; bottom: -80px; left: 10%; }
   .hero__bg .blob--violet { width: 360px; height: 360px; top: -80px; right: -120px; }
-
-  /* Orbital panel — scale down */
-  .orbital-panel { top: 2%; right: 4%; bottom: 4%; left: 2%; padding: 14px; border-radius: 22px; }
-  .orbital-panel__title { font-size: 14px; }
-  .orbital-panel__foot { font-size: 9.5px; }
-  .orbital__ring--outer { width: 220px; height: 220px; }
-  .orbital__ring--inner { width: 130px; height: 130px; }
-  .orbital__core { width: 50px; height: 50px; }
-  .orbital__ping { width: 50px; height: 50px; }
-  .orb-node { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
-  .orb-node__label { font-size: 9.5px; top: calc(100% + 6px); }
-  .orb-card { width: 200px; padding: 12px; }
-
-  /* Medal scale down */
-  .medal { width: 90px; height: 90px; top: -3%; right: -2%; }
-  .medal__rank { font-size: 14px; }
-  .medal__rank span { font-size: 24px; }
-  .medal__eyebrow, .medal__sub { font-size: 8px; }
-
-  /* Rating pill smaller */
-  .ratepill { font-size: 12px; padding: 8px 12px; bottom: 2%; left: -2%; }
-  .ratepill strong { font-size: 14px; }
 
   /* Decorative numeral smaller */
   .bignum { font-size: clamp(120px, 36vw, 180px); }
@@ -1289,13 +1331,32 @@ ul { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 380px) {
   .container { padding: 0 14px; }
   .nav__inner { padding: 8px 10px; }
-  .display { font-size: 36px; }
+  .display { font-size: 34px; line-height: 1.05; }
   .display--md { font-size: 28px; }
   .toppers { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
-  .floatcard--a, .floatcard--b { left: 0; }
-  .floatcard--c { right: 0; }
+
+  /* Hero: tighten further */
+  .hero__inner { gap: 24px; padding: 0 14px; }
+  .hero__visual { max-width: min(320px, 92vw); }
+  .hero__actions { flex-direction: column; align-items: stretch; }
   .hero__actions .btn { width: 100%; }
-  .trust li { font-size: 11px; }
+
+  /* Orbital scales smaller still */
+  .orbital__ring--outer { width: 190px; height: 190px; }
+  .orbital__ring--inner { width: 110px; height: 110px; }
+  .orb-node { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .orb-node__label { font-size: 9px; }
+  .orb-card { width: 180px; padding: 10px; font-size: 11px; }
+  .orbital-panel__title { font-size: 13px; }
+  .orbital-panel__eyebrow { font-size: 9px; }
+  .medal { width: 76px; height: 76px; }
+  .medal__rank { font-size: 11px; }
+  .medal__rank span { font-size: 19px; }
+
+  /* Topper marquee on tiny screens */
+  .topper-mini > img,
+  .topper-mini__more { width: 36px; height: 36px; }
+  .topper-mini strong { font-size: 12px; }
 }
 
 /* =========================================================

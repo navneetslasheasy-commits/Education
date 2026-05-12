@@ -196,9 +196,15 @@
       { id:5, title:'Final Sprint', date:'Apr 2026', content:'Last-60-day strategy, mock-marathon and revision capsules.',                      status:'pending',     energy:30,  related:[4],     icon:icons.rocket }
     ];
 
-    const RADIUS = 110;       // orbit radius (px)
+    let RADIUS = 110;         // orbit radius (px) — recomputed on resize
     const SPEED  = 0.18;      // deg per frame
     let angle = 0;
+    const computeRadius = () => {
+      const r = root.getBoundingClientRect();
+      const size = Math.min(r.width, r.height);
+      // 40% of smaller dim, clamped to a sensible range
+      RADIUS = Math.max(72, Math.min(130, size * 0.40));
+    };
     let autoRotate = !reduceMotion;
     let expandedId = null;
     let rafId = null;
@@ -347,7 +353,13 @@
       if (e.key === 'Escape' && expandedId) collapse();
     });
 
+    computeRadius();
     positionNodes();
+    let rt;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { computeRadius(); positionNodes(); }, 120);
+    }, { passive: true });
     if (!reduceMotion) rafId = requestAnimationFrame(tick);
   }
 
