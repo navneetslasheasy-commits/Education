@@ -122,7 +122,13 @@ ul { list-style: none; padding: 0; margin: 0; }
 }
 .display--md { font-size: clamp(36px, 5vw, 64px); margin-top: 14px; }
 .section--dark .display { color: var(--ivory); }
-.lede { color: var(--ink-2); font-size: clamp(17px, 1.5vw, 19px); max-width: 540px; }
+.lede {
+  color: var(--ink);
+  font-size: clamp(17px, 1.5vw, 19px);
+  font-weight: 500;
+  max-width: 540px;
+  text-shadow: 0 1px 0 rgba(251,247,240,.7);
+}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -275,19 +281,20 @@ ul { list-style: none; padding: 0; margin: 0; }
   pointer-events: none;
 }
 
-/* Parchment overlay — soft fade so the photo stays crisp & visible */
+/* Parchment overlay — extended further toward the middle for softer, more even tint */
 .hero__photo-overlay {
   position: absolute; inset: 0;
   background:
     linear-gradient(90deg,
-      rgba(251,247,240,.82) 0%,
-      rgba(251,247,240,.55) 22%,
-      rgba(251,247,240,.22) 45%,
-      rgba(251,247,240,.06) 70%,
+      rgba(251,247,240,.90) 0%,
+      rgba(251,247,240,.75) 30%,
+      rgba(251,247,240,.50) 55%,
+      rgba(251,247,240,.25) 75%,
+      rgba(251,247,240,.08) 92%,
       rgba(251,247,240,0)   100%),
     linear-gradient(180deg,
-      rgba(251,247,240,0) 70%,
-      rgba(251,247,240,.18) 100%);
+      rgba(251,247,240,0) 60%,
+      rgba(251,247,240,.22) 100%);
 }
 
 /* Floating formula chips — decorative academic motifs */
